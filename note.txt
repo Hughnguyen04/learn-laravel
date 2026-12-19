@@ -1,0 +1,122 @@
+framework laravel
+app : nơi chứa những phần chính
+Model
+Controller
+Providers: nạp cấu hình
+Middleware:
+
+-bootstrap:khởi động ứng dụng
+-config: cấu hình hệ thống
+-database:
+factories: tạo dữ liệu giả để test dự án
+migrations: tạo và quản lý cấu trúc bảng DB
+seeders: tạo dữ liệu mẫu
+
+-public: webroot - file truy cập từ trình duyệt
+-resources: giao diện + asset
+-routes: định tuyến url ứng dụng
+web.php:  route cho website
+console.php: lệnh artisan tùy chỉnh
+api.php: route API
+
+-storage:
+-tests
+-vendor: thư viện ngoài 
+
+-file .env: cấu hình môi trường
+-artisan:command-line tool laravel
+-package.json: quản lý các gói JS(Vite,Mix,Vue,....)
+-composer.json:file cấu hình thư viện 
+-composer.lock: ghi lại các phiên bản cụ thể mà chúng ta đã cài đặt
+
+
+VÒNG ĐỜI REQUEST LIFECYCLE
+trình duyệt  ->gửi request 
+->public/index.php: load file autoload  +gọi file bootstrap/app và giao cho nó xử lý request
+->bootstrap/app.php:
+->routes/web.php hoặc routes/api.php
+->middleware:bước trung gian xử lý kiểm tra request
+->controller: nhận request và xử lý
+->models: lấy ra dữ liệu
+-> response cho trình duyệt:view(),json,..
+
+TÌM HIỂU VỀ SERVICE CONTAINER VÀ SERVICE PROVIDER
+1.service container là gì ?
+service container là một phần lõi trong laravel,dùng để:
+-quản lý cách tạo các lớp (class)
+-tự động đưa chúng vào nơi cần sử dụng
+
+đối tượng tạo ra từ class -> instance
+
+Laravel sẽ:
+-ghi nhớ cách tạo một đối tượng (service)
+-khi cần dùng,laravel tự khởi tạo đối tượng đó mà bạn không cần gọi new bằng tay
+
+2.service provider là gì?
+service provider (nhà cung cấp dịch vụ) là nơi:
+-khai báo các lớp class,service.
+-đăng ký chúng vào service container
+-laravel sẽ chạy các service provider khi ứng dụng khởi động
+
+-bind(); tạo mới mỗi lần
+-singleton(): tạo 1 lần và dùng mãi mãi
+-instance():đăng ký sẵn 1 đối tượng đã tạo
+-make():nhờ laravel tạo giúp
+-register():dùng để khai báo logic tạo service
+-boot():dùng để cấu hình thêm sau khi mọi thứ sẵn sàng.
+
+FACEDES VÀ HELPERS
+1.Facade là gì ?
+-facade giống như cửa sổ truy cập nhanh đến các chức năng lớn bên trong laravel (gọi là service) mà không cần viết dài dòng.
+facade-chức năng
+DB-truy vấn csdl
+Auth-xác thực người dùng
+Log-Ghi log
+Cache-quản lý cache
+Session-quản lý session
+Mail-Gửi email
+
+2.helper là gì 
+helper là những hàm PHP viết sẵn để làm cho công việc trong Laravel trở nên siêu nhanh và gọn.
+route('/home')  lấy URL theo tên route
+url('/admin') trả về full URL
+view('welcome'); render view
+config('app.name'); truy xuất từ config
+app()->make(...); lấy service từ container
+
+ROUTE P1
+route(tuyến đường) cách định nghĩa URL nào sẽ chạy chức năng nào.
+vd: khi người dùng truy cập địa chỉ(/tin-tuc),
+laravel sẽ so khớp nó với các route bạn đã định nghĩa,rồi chạy đoạn code tương ứng.
+
+câu lệnh-ý nghĩa
+-route::get()-truy cập bằng trình duyệt (mặc định)
+-route::post():gửi dữ liệu (form,ajax)
+-route::put():cập nhật dữ liệu
+-route::delete():xóa dữ liệu
+-route::match(['get'],['post'],...)-chấp nhận nhiều phương thức
+-route:any(...): bật tất cả (ít dùng)
+
+P3
+-truyền tham số vào route
+-route gọi đến controller
+-route nhóm và tiền tố
+
+
+
+MIDDLEWARE LARAVEL
+
+là các lớp trung gian xử lý request trước khi đến controller, và response trước khi trả về trình duyệt.Nó giống như "bộ lọc" cho các yêu cầu gửi đến ứng dụng.
+
+có thể dùng để:
+-kiểm tra đăng nhập
+-kiểm tra phần quyền
+-ghi log
+-bảo vệ chống spam
+-gắn header cho response
+
++tạo middleware
++đăng ký middleware toàn cục
++đăng ký middleware route cụ thể
++gọi sử dụng middleware
+
